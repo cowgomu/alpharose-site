@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Section from '../components/Section.astro'
+import Eyebrow from '../components/Eyebrow.astro'
+import ContactCTA from '../components/ContactCTA.astro'
+
+const teamCards = [
+  {
+    name: 'Casey McPherson',
+    title: 'Co-Founder & CEO',
+    desc: 'Rose\'s father. Built To Cure A Rose Foundation, assembled the team that created Rosiphersen in under a year, and drives the company\'s vision, culture, and fundraising.',
+  },
+  {
+    name: 'COO & President',
+    title: 'COO & President',
+    desc: 'Oversees clinical development, commercialization, and pipeline operations. Leads execution of Rosiphersen\'s path to market and manages grant funding strategy.',
+  },
+  {
+    name: 'Robert Cabrera',
+    title: 'Chief Scientific Officer',
+    desc: 'Baylor College of Medicine. Leads all preclinical work across indications and oversees new technology platform development, including biomarker and toxicity programs.',
+  },
+  {
+    name: 'Head of R&D',
+    title: 'Head of R&D',
+    desc: '20+ years in preclinical drug development across Pfizer, BMS, Alexion, Voyager, and Wave Life Sciences. Has advanced multiple programs from concept to clinical candidate.',
+  },
+  {
+    name: 'Co-Founder & Executive Chairman',
+    title: 'Co-Founder & Executive Chairman',
+    desc: 'Former head of Genzyme Ventures (now Sanofi Ventures). MIT Ph.D. in Chemistry. Harvard Business School. Co-founded multiple life sciences companies.',
+  },
+]
+---
+
+<Layout title="About Us">
+  <div id="nav-sentinel" class="absolute top-0 h-1 w-full"></div>
+
+  <!-- Hero -->
+  <section class="relative min-h-[70vh] flex items-center bg-ink text-white overflow-hidden">
+    <img
+      src="/images/about/imgFrame2121453294.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-40"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 to-ink/40"></div>
+    <div class="relative z-10 mx-auto max-w-[1320px] px-6 py-40">
+      <h1 class="text-[80px] font-medium tracking-[-1.6px] leading-[1.2]">Our Story</h1>
+    </div>
+  </section>
+
+  <!-- From a Father's Fight -->
+  <Section>
+    <div class="grid gap-16 lg:grid-cols-2 items-center">
+      <div>
+        <Eyebrow>Pioneering Rare Disease Therapy</Eyebrow>
+        <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] mb-8">
+          From a Father's Fight to a Global Solution: The Evolution of AlphaRose Therapeutics
+        </h2>
+        <div class="space-y-6 text-black/70 leading-relaxed">
+          <p>
+            Casey has been fighting for his daughter, and other children affected by genetic
+            diseases, since 2016. He has become a leading voice in the rare disease field through
+            his non-profit foundation To Cure A Rose Foundation, and Contract Research Organization,
+            RareLabs. In under a year, Casey and his science team successfully developed a
+            preclinical treatment for his daughter's disease.
+          </p>
+          <p>
+            Throughout this journey, Casey identified a critical need for an innovative business
+            model in the biotech and pharmaceutical sectors to ensure that their process could reach
+            millions of children like Rose — an area that many other companies have overlooked. In
+            2024, he founded AlphaRose Therapeutics to address this gap.
+          </p>
+        </div>
+      </div>
+      <div>
+        <img
+          src="/images/about/imgFrame2147241131.jpg"
+          alt=""
+          class="rounded-[24px] w-full object-cover"
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Precision Medicine -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <img
+      src="/images/about/imgMicroscopicViewDnaHelixOrangeBlackColorSchemeCellularBackground1.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-ink/80"></div>
+    <div class="relative z-10 mx-auto max-w-[1320px] px-6 text-white">
+      <Eyebrow>A New Standard in Precision Medicine</Eyebrow>
+      <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] mb-8 max-w-3xl">
+        Legendary Experience Meets Radical Innovation: The Vision Behind AlphaRose Therapeutics
+      </h2>
+      <p class="max-w-3xl text-white/80 leading-relaxed mb-16">
+        Public-benefit corporation, AlphaRose Therapeutics, brings together Casey McPherson with
+        industry leaders Belinda Termeer, Masako Nakamura, and Alan Walts, who worked alongside
+        Henri Termeer at Genzyme in pioneering the field of rare disease biotech. Together, they
+        are building a precision medicine company to change how the industry develops and
+        commercializes genetic disease treatments.
+      </p>
+
+      <div class="grid gap-8 md:grid-cols-3">
+        <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+          <h3 class="text-lg font-medium text-coral mb-4">Our Mission</h3>
+          <p class="text-white/80 leading-relaxed">
+            To develop and commercialize genetic treatments for suffering patients of small populations.
+          </p>
+        </div>
+        <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+          <h3 class="text-lg font-medium text-coral mb-4">Our Vision</h3>
+          <p class="text-white/80 leading-relaxed">
+            To eradicate genetic disease by 2040 and usher in a new age of accessible personalized
+            medicines for patients.
+          </p>
+        </div>
+        <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+          <h3 class="text-lg font-medium text-coral mb-4">Our Legacy</h3>
+          <p class="text-white/80 leading-relaxed">
+            To leverage decades of pioneering biotech expertise to bridge the gap between scientific
+            discovery and global patient delivery.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <Section>
+    <Eyebrow>The People Behind This</Eyebrow>
+    <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-12">
+      Meet the Team
+    </h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+      {teamCards.map((card) => (
+        <div class="rounded-[16px] bg-white border border-black/6 overflow-hidden">
+          <div class="aspect-[3/4] bg-dust flex items-center justify-center">
+            <span class="text-sm text-black/30">Photo TBD</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-medium mb-1">{card.name}</h3>
+            <p class="text-sm text-coral mb-3">{card.title}</p>
+            <p class="text-sm text-black/70 leading-relaxed">{card.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <ContactCTA />
+</Layout>

@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Section from '../components/Section.astro'
+import Eyebrow from '../components/Eyebrow.astro'
+import ContactCTA from '../components/ContactCTA.astro'
+
+const pillars = [
+  {
+    icon: '/images/our-model/imgCapsule.svg',
+    title: 'Built Around Patients',
+    desc: 'We innovate medicines, technologies, systems, and efficiencies with the speed and urgency needed to maximize patient access to treatments — because every moment matters. Time = Life.',
+  },
+  {
+    icon: '/images/our-model/imgDna.svg',
+    title: 'Antisense Oligonucleotides',
+    desc: 'We utilize a proven genetic medicine platform that is highly targeted, enables rapid development, and supports affordable manufacturing.',
+  },
+  {
+    icon: '/images/our-model/imgSolid.svg',
+    title: 'AI',
+    desc: 'We harness the power of AI and machine learning to target the right genes, design better medicines, and reduce the time needed in preclinical and clinical development.',
+  },
+]
+---
+
+<Layout title="Our Model">
+  <div id="nav-sentinel" class="absolute top-0 h-1 w-full"></div>
+
+  <!-- Hero -->
+  <section class="relative min-h-[70vh] flex items-center bg-ink text-white overflow-hidden">
+    <img
+      src="/images/our-model/imgFrame1.png"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-40"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 to-ink/40"></div>
+    <div class="relative z-10 mx-auto max-w-[1320px] px-6 py-40">
+      <h1 class="text-[80px] font-medium tracking-[-1.6px] leading-[1.2]">Our Model</h1>
+    </div>
+  </section>
+
+  <!-- Strategy -->
+  <Section>
+    <Eyebrow>The Blueprint for Change</Eyebrow>
+    <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-16">Our Strategy.</h2>
+    <div class="grid gap-8 md:grid-cols-3">
+      {pillars.map((pillar) => (
+        <div class="rounded-[16px] bg-white border border-black/6 p-8">
+          <div class="h-14 w-14 rounded-full bg-coral/10 flex items-center justify-center mb-6">
+            <img src={pillar.icon} alt="" class="h-7 w-7 [--fill-0:theme(--color-coral)]" />
+          </div>
+          <h3 class="text-xl font-medium mb-4">{pillar.title}</h3>
+          <p class="text-black/70 leading-relaxed">{pillar.desc}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <ContactCTA />
+</Layout>

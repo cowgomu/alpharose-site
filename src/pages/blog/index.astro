@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Section from '../../components/Section.astro'
+
+const posts = [
+  {
+    slug: 'understanding-asos',
+    title: 'Understanding Antisense Oligonucleotides: The Future of Genetic Medicine',
+    excerpt: 'A deep dive into how ASOs work, why they matter for rare diseases, and what makes them the most deployable genetic medicine platform.',
+    image: '/images/blog-index/imgFrame2147241207.jpg',
+    date: 'March 15, 2026',
+    category: 'Science',
+  },
+  {
+    slug: 'understanding-asos',
+    title: 'Why Ultra-Rare Diseases Are Biotech\'s Biggest Opportunity',
+    excerpt: 'The regulatory incentives, market dynamics, and platform economics that make ultra-rare diseases an untapped frontier.',
+    image: '/images/blog-index/imgFrame2147241208.jpg',
+    date: 'March 8, 2026',
+    category: 'Business',
+  },
+  {
+    slug: 'understanding-asos',
+    title: 'AI in Drug Discovery: Moving Beyond the Hype',
+    excerpt: 'How AlphaRose uses machine learning for target identification and sequence design — and what it actually means for patients.',
+    image: '/images/blog-index/imgFrame2147241209.jpg',
+    date: 'February 28, 2026',
+    category: 'Technology',
+  },
+  {
+    slug: 'understanding-asos',
+    title: 'The Public Benefit Corporation Model in Biotech',
+    excerpt: 'Why AlphaRose chose the PBC structure and how it aligns patient outcomes with investor returns.',
+    image: '/images/blog-index/imgFrame2147241210.jpg',
+    date: 'February 15, 2026',
+    category: 'Company',
+  },
+  {
+    slug: 'understanding-asos',
+    title: 'Rosiphersen: From Diagnosis to Treatment in Under a Year',
+    excerpt: 'The story behind our lead program and what it means for the future of rare disease drug development.',
+    image: '/images/blog-index/imgFrame2147241211.jpg',
+    date: 'February 1, 2026',
+    category: 'Pipeline',
+  },
+  {
+    slug: 'understanding-asos',
+    title: 'Building the Operating System for Genetic Medicine',
+    excerpt: 'Our vision for a world where genetic diagnoses lead to personalized treatments — not decade-long development programs.',
+    image: '/images/blog-index/imgFrame2147241212.jpg',
+    date: 'January 20, 2026',
+    category: 'Vision',
+  },
+]
+---
+
+<Layout title="Blog">
+  <div id="nav-sentinel" class="absolute top-0 h-1 w-full"></div>
+
+  <!-- Hero -->
+  <section class="bg-ink text-white pt-40 pb-16">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <h1 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-4">
+        The latest writings from our team
+      </h1>
+      <p class="text-white/60">Insights on rare disease, genetic medicine, and building a new category of biotech.</p>
+    </div>
+  </section>
+
+  <!-- Posts grid -->
+  <Section>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <a href={`/blog/${post.slug}`} class="group rounded-[16px] bg-white border border-black/6 overflow-hidden transition-shadow hover:shadow-lg">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img
+              src={post.image}
+              alt={post.title}
+              class="w-full h-full object-cover transition-transform group-hover:scale-105"
+            />
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs font-medium text-coral uppercase tracking-wider">{post.category}</span>
+              <span class="text-xs text-black/40">{post.date}</span>
+            </div>
+            <h2 class="text-lg font-medium mb-2 group-hover:text-coral transition-colors">{post.title}</h2>
+            <p class="text-sm text-black/70 leading-relaxed">{post.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Section>
+</Layout>

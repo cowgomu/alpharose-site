@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Section from '../components/Section.astro'
+import Eyebrow from '../components/Eyebrow.astro'
+
+const faqCategories = [
+  {
+    title: 'Mission & Company Overview',
+    items: [
+      { q: 'What is AlphaRose Therapeutics?', a: 'AlphaRose Therapeutics is a public benefit corporation developing antisense oligonucleotide (ASO) therapies for ultra-rare genetic diseases. We combine AI-driven drug design with proprietary chemistry to compress development timelines from decades to years.' },
+      { q: "What is AlphaRose's mission as a Public Benefit Corporation?", a: 'As a PBC incorporated in Delaware, our mission is to develop and commercialize genetic treatments for patients with rare diseases affecting small populations — ensuring that commercial viability and patient impact are aligned by design.' },
+      { q: 'How many AlphaRose entities are there?', a: 'AlphaRose operates as a family of entities including AlphaRose Therapeutics (the PBC), To Cure A Rose Foundation (the non-profit), and RareLabs (the contract research organization). Each serves a distinct role in our ecosystem.' },
+      { q: 'When was AlphaRose incorporated?', a: 'AlphaRose Therapeutics was founded in 2024 by Casey McPherson to address the systemic gap in rare disease drug development.' },
+    ],
+  },
+  {
+    title: 'Science & Technology',
+    items: [
+      { q: 'What are antisense oligonucleotides (ASOs)?', a: 'ASOs are short, synthetic strands of nucleic acids designed to bind to specific RNA targets and modulate gene expression. They are synthetically manufactured, rationally designed, and chronically administered — making them the most scalable genetic medicine platform for ultra-rare diseases.' },
+      { q: 'How does AlphaRose use artificial intelligence in drug design?', a: 'Our AI platforms — Argus for target identification and MetaMorph for sequence design — replace months of wet-lab screening with hours of computational analysis, dramatically compressing our development timelines.' },
+      { q: 'What is Rosiphersen?', a: 'Rosiphersen is our lead therapeutic candidate targeting HNRNPH2 syndrome. It silences the toxic gain-of-function mutation while demonstrating simultaneous HNRNPH1 upregulation in human neurons. Non-GLP toxicology is complete with no adverse effects observed.' },
+      { q: 'What key assets has AlphaRose acquired?', a: 'We acquired abcDNA proprietary backbone chemistry from Alpha Anomeric SA (France), which eliminates sulfur linkages while preserving gene silencing capability — resulting in reduced immune activation and a cleaner safety profile than conventional phosphorothioate chemistry.' },
+    ],
+  },
+  {
+    title: 'Business Model & Platform',
+    items: [
+      { q: "What is AlphaRose's business model?", a: 'We develop ASO therapies for ultra-rare genetic diseases using a platform approach. Each program leverages shared computational infrastructure, reducing per-program cost and timeline. Revenue comes from orphan drug pricing ($300–600K/patient/year) with regulatory exclusivity protections.' },
+      { q: "How does AlphaRose's approach differ from traditional pharmaceutical development?", a: 'Traditional pharma targets large populations with 10+ year timelines. We target ultra-rare diseases (50–500 patients) with compressed 2–4 year timelines, leveraging AI, platform chemistry, and orphan drug incentives to make the economics work.' },
+      { q: "What is AlphaRose's competitive advantage?", a: 'Our integrated platform (Argus + MetaMorph + abcDNA + SOT Caller) enables us to go from genetic diagnosis to IND faster than any comparable approach. Combined with PBC structure and orphan drug incentives, we occupy a unique position in biotech.' },
+      { q: "What stage is AlphaRose at as a company?", a: 'We are a preclinical-stage company with our lead program Rosiphersen advancing toward IND-enabling studies. Our platform has screened 300+ monogenic CNS diseases and identified amenable targets.' },
+      { q: "What are AlphaRose's near-term revenue projections?", a: 'Rosiphersen alone is projected at $300–600K per patient per year, with estimated $3.5M+ lifetime revenue per patient. Peak annual product revenue for Rosiphersen: $100–700M. The platform\'s value compounds with each additional program.' },
+    ],
+  },
+  {
+    title: 'Corporate Structure & Governance',
+    items: [
+      { q: "Who is on AlphaRose's leadership team?", a: 'Our team includes Casey McPherson (Co-Founder & CEO), Robert Cabrera (CSO, Baylor College of Medicine), and industry veterans from Genzyme, Pfizer, BMS, Alexion, Voyager, and Wave Life Sciences.' },
+      { q: 'Where is AlphaRose headquartered?', a: 'AlphaRose operates across Austin, TX; Houston, TX; and Boston, MA — positioning us at the intersection of biotech talent, clinical infrastructure, and patient communities.' },
+      { q: 'What is the To Cure A Rose Foundation?', a: 'To Cure A Rose Foundation is Casey McPherson\'s non-profit organization dedicated to funding rare disease research and supporting affected families. It was the proving ground for the science that became AlphaRose Therapeutics.' },
+    ],
+  },
+  {
+    title: 'Investment & Financials',
+    items: [
+      { q: 'What regulatory advantages exist for rare disease therapies?', a: 'Orphan drug designation provides 7 years of U.S. market exclusivity and 10 years in the EU. The FDA\'s Pediatric Review Voucher alone is worth $75–100M. These incentives fundamentally change the economics of ultra-rare disease drug development.' },
+      { q: 'How large is the rare disease market?', a: 'Over 200 million children worldwide live with rare genetic diseases, with 95% having zero approved treatments. This represents an enormous untapped market where platform approaches like ours can create outsized value.' },
+      { q: "How many patients can AlphaRose's platform potentially serve?", a: 'Our platform has already screened 300+ monogenic CNS diseases. Each successful program serves 50–500 patients directly, but the platform model means we can address hundreds of diseases systematically over time.' },
+    ],
+  },
+  {
+    title: 'Partnerships & Collaborations',
+    items: [
+      { q: "Who are AlphaRose's key collaborators and partners?", a: 'We collaborate with academic institutions including Baylor College of Medicine, leverage acquired technology from Alpha Anomeric SA, and work alongside To Cure A Rose Foundation and RareLabs in our ecosystem.' },
+      { q: 'Is AlphaRose in discussions with international partners?', a: 'Yes. Our platform approach and proprietary chemistry position us for international partnerships, particularly in regions with strong orphan drug frameworks like the EU and Japan.' },
+    ],
+  },
+  {
+    title: 'Contact & Getting Involved',
+    items: [
+      { q: 'How can I learn more or get in touch with AlphaRose Therapeutics?', a: 'Reach out to us at contact@alpharosetherapeutics.com. Whether you\'re an investor, potential partner, patient advocate, or researcher, we welcome the conversation.' },
+    ],
+  },
+]
+---
+
+<Layout title="FAQ">
+  <div id="nav-sentinel" class="absolute top-0 h-1 w-full"></div>
+
+  <!-- Hero -->
+  <section class="relative flex items-center bg-ink text-white overflow-hidden py-40 lg:py-48">
+    <img
+      src="/images/faq/img3DRenderMedicalDnaStrandBackground1.png"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/60 to-ink/90"></div>
+    <div class="relative z-10 mx-auto max-w-[1320px] px-6 text-center">
+      <p class="text-sm text-white/60 mb-4">AlphaRose Therapeutics</p>
+      <h1 class="text-[80px] font-medium tracking-[-1.6px] leading-[1.2] mb-4">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-white/40 text-sm">
+        SEO-Ready FAQ Content for Investors, Partners & General Audiences · Last Updated: April 2026
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Content -->
+  <Section>
+    <div class="max-w-3xl mx-auto space-y-16">
+      {faqCategories.map((cat, ci) => (
+        <div>
+          <h2 class="text-2xl font-medium mb-6">{cat.title}</h2>
+          <div class="space-y-4">
+            {cat.items.map((item, qi) => (
+              <details class="group rounded-[16px] border border-black/6 bg-white" open={ci === 0 && qi === 0}>
+                <summary class="flex items-center justify-between cursor-pointer p-6 text-left font-medium">
+                  {item.q}
+                  <svg class="h-5 w-5 shrink-0 ml-4 text-black/40 transition-transform group-open:rotate-180" viewBox="0 0 13.5 7.5" fill="none">
+                    <path d="M0.75 0.75L6.75 6.75L12.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </summary>
+                <div class="px-6 pb-6 text-black/70 leading-relaxed">
+                  {item.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+</Layout>

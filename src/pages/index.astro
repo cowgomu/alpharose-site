@@ -1,0 +1,328 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Section from '../components/Section.astro'
+import Eyebrow from '../components/Eyebrow.astro'
+
+const platformCards = [
+  {
+    icon: '/images/home/imgEye107844161.svg',
+    name: 'Argus',
+    desc: 'AI-driven target identification engine. Integrates public and proprietary gene datasets with machine learning to triage viable antisense targets. We\'ve already screened over 300 monogenic CNS diseases and identified which ones are amenable to our platform.',
+  },
+  {
+    icon: '/images/home/imgEye107844161.svg',
+    name: 'MetaMorph',
+    desc: 'AI sequence design engine. Computationally predicts and optimizes ASO sequences for on-target efficacy, off-target safety, and toxicity profiles — replacing months of wet-lab screening with hours of computational design.',
+  },
+  {
+    icon: '/images/home/imgEye107844161.svg',
+    name: 'abcDNA',
+    desc: 'Proprietary backbone chemistry acquired from Alpha Anomeric SA (France). Eliminates sulfur linkages while preserving the phosphate structure required for gene silencing. The result: reduced immune activation, fewer off-target effects, and a cleaner safety profile.',
+  },
+  {
+    icon: '/images/home/imgSwitch102215751.svg',
+    name: 'SOT Caller',
+    desc: 'Epigenetic sense oligonucleotide platform. A first-of-its-kind "sense" technology that recruits endogenous transcription factors to precisely upregulate or downregulate gene expression.',
+  },
+  {
+    icon: '/images/home/imgEye107844161.svg',
+    name: 'Platform Module 5',
+    desc: 'Details coming soon. This module extends our computational pipeline with additional targeting capabilities for expanded therapeutic reach.',
+  },
+  {
+    icon: '/images/home/imgEye107844161.svg',
+    name: 'Platform Module 6',
+    desc: 'Details coming soon. This module enhances our manufacturing and delivery optimization for next-generation antisense therapeutics.',
+  },
+]
+
+const teamCards = [
+  {
+    name: 'Casey McPherson',
+    title: 'Co-Founder & CEO',
+    desc: 'Rose\'s father. Built To Cure A Rose Foundation, assembled the team that created Rosiphersen in under a year, and drives the company\'s vision, culture, and fundraising.',
+  },
+  {
+    name: 'COO & President',
+    title: 'COO & President',
+    desc: 'Oversees clinical development, commercialization, and pipeline operations. Leads execution of Rosiphersen\'s path to market and manages grant funding strategy.',
+  },
+  {
+    name: 'Robert Cabrera',
+    title: 'Chief Scientific Officer',
+    desc: 'Baylor College of Medicine. Leads all preclinical work across indications and oversees new technology platform development, including biomarker and toxicity programs.',
+  },
+  {
+    name: 'Head of R&D',
+    title: 'Head of R&D',
+    desc: '20+ years in preclinical drug development across Pfizer, BMS, Alexion, Voyager, and Wave Life Sciences. Has advanced multiple programs from concept to clinical candidate.',
+  },
+  {
+    name: 'Co-Founder & Executive Chairman',
+    title: 'Co-Founder & Executive Chairman',
+    desc: 'Former head of Genzyme Ventures (now Sanofi Ventures). MIT Ph.D. in Chemistry. Harvard Business School. Co-founded multiple life sciences companies.',
+  },
+]
+---
+
+<Layout title="Home">
+  <div id="nav-sentinel" class="absolute top-0 h-1 w-full"></div>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center bg-ink text-white overflow-hidden">
+    <img
+      src="/images/home/imgImage.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-50"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 to-ink/40"></div>
+    <div class="relative z-10 mx-auto max-w-[1320px] px-6 py-40">
+      <h1 class="text-[80px] font-medium tracking-[-1.6px] leading-[1.2] max-w-4xl">
+        Cures made in days,<br />not decades.
+      </h1>
+    </div>
+    <img
+      src="/images/home/imgVector.svg"
+      alt=""
+      class="absolute right-12 bottom-12 h-40 opacity-20 pointer-events-none"
+    />
+  </section>
+
+  <!-- The Crisis -->
+  <Section>
+    <div class="grid gap-16 lg:grid-cols-2 items-center">
+      <div>
+        <Eyebrow>The Crisis No One Talks About</Eyebrow>
+        <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-8">
+          More than 200 million children worldwide are living with rare genetic diseases.
+        </h2>
+        <p class="text-black/70 leading-relaxed mb-10">
+          The vast majority — 95% — have zero approved treatments. Not because the science doesn't
+          exist. Because the business model doesn't work. Traditional drug development was built for
+          blockbusters: big populations, big margins, long timelines. If your disease affects fewer
+          than 500 people, you don't get a drug. You get a shrug. That's not a scientific failure.
+          It's a systems failure. And we're here to fix it.
+        </p>
+        <div class="flex gap-12">
+          <div>
+            <p class="text-[40px] font-medium text-coral">200M</p>
+            <p class="text-sm text-black/40">children affected</p>
+          </div>
+          <div>
+            <p class="text-[40px] font-medium text-coral">95%</p>
+            <p class="text-sm text-black/40">untreated</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <img
+          src="/images/home/imgFrame2121453294.jpg"
+          alt="A child affected by rare disease"
+          class="rounded-[24px] w-full object-cover"
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- A Father, A Daughter -->
+  <Section bg="ink">
+    <div class="grid gap-16 lg:grid-cols-2 items-center">
+      <div class="relative">
+        <img
+          src="/images/home/imgFrame2121453295.jpg"
+          alt="A father and his daughter"
+          class="rounded-[24px] w-full object-cover"
+        />
+      </div>
+      <div>
+        <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-8">
+          A father. A daughter.<br />A broken system.
+        </h2>
+        <p class="text-white/80 leading-relaxed">
+          When Casey McPherson's daughter Rose was diagnosed with HNRNPH2 syndrome, he did what any
+          parent would do — he searched for a treatment. There was none. So he built one. In under a
+          year, Casey and his science team developed Rosiphersen, a preclinical antisense
+          oligonucleotide therapy for Rose's disease. That journey exposed a systemic failure: the
+          biotech industry isn't built to treat rare diseases. AlphaRose exists to change that.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- The Modality That Scales -->
+  <Section>
+    <div class="grid gap-16 lg:grid-cols-2 items-center">
+      <div>
+        <Eyebrow>The Modality That Scales</Eyebrow>
+        <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-8">
+          Antisense oligonucleotides are the most deployable genetic medicine on the planet.
+        </h2>
+        <p class="text-black/70 leading-relaxed">
+          Gene therapies cost $1.5M+ per dose. They require viral vectors, complex manufacturing,
+          and often can only be administered once. ASOs are different. ASOs are synthetically
+          manufactured, rationally designed, and chronically administered. They've already been
+          approved by the FDA for multiple neurological diseases. Manufacturing costs are a fraction
+          of gene therapy. And because they can be given repeatedly, they generate sustainable
+          revenue per patient — not a one-time payment. For ultra-rare diseases affecting 50 to 500
+          patients, ASOs are the only genetic modality where the economics actually work. That's not
+          an opinion. That's math.
+        </p>
+      </div>
+      <div class="relative">
+        <img
+          src="/images/home/imgFrontViewWomanWearingMedicalMask1.jpg"
+          alt="Researcher in lab"
+          class="rounded-[24px] w-full object-cover"
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Platform -->
+  <Section bg="ink">
+    <div class="relative mb-16">
+      <Eyebrow>What We Built</Eyebrow>
+      <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2]">
+        A platform that turns genetic diagnoses into treatments.
+      </h2>
+    </div>
+    <div class="relative">
+      <img
+        src="/images/home/imgDnaChainAdnVisualRepresentingMillionsGenotypes2.jpg"
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover rounded-[24px] opacity-20"
+      />
+      <div class="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3 p-8">
+        {platformCards.map((card) => (
+          <div class="rounded-[16px] bg-white/5 border border-white/10 p-8 backdrop-blur-sm">
+            <img src={card.icon} alt="" class="h-10 w-10 mb-6" />
+            <h3 class="text-xl font-medium mb-3">{card.name}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">{card.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Programs -->
+  <Section>
+    <Eyebrow>Programs in Motion</Eyebrow>
+    <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-12">
+      From computation to clinic.
+    </h2>
+    <div class="rounded-[24px] bg-white border border-black/6 p-8 lg:p-12">
+      <div class="flex gap-4 mb-8 flex-wrap">
+        <button class="rounded-full bg-coral px-6 py-2 text-sm font-medium text-white">Rosiphersen</button>
+        <button class="rounded-full bg-black/6 px-6 py-2 text-sm text-black/40">SOT Caller — DM1/CNS</button>
+        <button class="rounded-full bg-black/6 px-6 py-2 text-sm text-black/40">SOT Caller — DRPLA</button>
+        <button class="rounded-full bg-black/6 px-6 py-2 text-sm text-black/40">Polio Teen Syndrome</button>
+        <button class="rounded-full bg-black/6 px-6 py-2 text-sm text-black/40">VWD Type 3b</button>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-2 items-start">
+        <div>
+          <h3 class="text-2xl font-medium mb-2">Rosiphersen — HNRNPH2 Syndrome</h3>
+          <p class="text-black/70 leading-relaxed">
+            The first full application of the AlphaRose platform. Rosiphersen silences the toxic
+            gain-of-function mutation in HNRNPH2. In vitro and in vivo non-GLP toxicology complete
+            with no observable adverse effects. Demonstrates simultaneous HNRNPH2 knockdown and
+            HNRNPH1 upregulation in human neurons. IND-enabling studies planned. Target: clinical
+            trials with sub-$30M total development cost in 2–4 years.
+          </p>
+        </div>
+        <div class="flex items-center justify-center">
+          <img
+            src="/images/home/imgFrame2147241154.jpg"
+            alt="Rosiphersen program visualization"
+            class="rounded-[16px] w-full max-w-sm"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 text-center">
+      <a href="/our-model" class="inline-block rounded-[12px] bg-coral px-8 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90">
+        BUILT TO SCALE
+      </a>
+    </div>
+  </Section>
+
+  <!-- Business Case -->
+  <Section bg="ink">
+    <div class="grid gap-16 lg:grid-cols-2 items-start mb-16">
+      <div>
+        <Eyebrow>The Business Model</Eyebrow>
+        <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2]">
+          This isn't charity. It's a new category of biotech.
+        </h2>
+      </div>
+      <p class="text-white/80 leading-relaxed">
+        Ultra-rare diseases aren't a niche — they're an untapped market. With orphan drug
+        designation, 7 years of U.S. market exclusivity, 10 years in the EU, and the FDA's
+        Pediatric Review Voucher (worth $75–100M alone), the regulatory incentives are enormous.
+      </p>
+    </div>
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+        <p class="text-white/80 leading-relaxed">
+          Our lead program, Rosiphersen, is projected at $300–600K per patient per year, with each
+          patient generating an estimated $3.5M+ in lifetime revenue. Peak annual product revenue
+          for Rosiphersen alone: $100–700M.
+        </p>
+      </div>
+      <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+        <p class="text-white/80 leading-relaxed">
+          But the real value isn't one drug. It's the platform. Every treatment we develop compresses
+          our timelines, enriches our datasets, and proves out a repeatable model. We're building
+          toward a future where a new ultra-rare medicine goes from genetic diagnosis to IND in six
+          months — and where the platform itself becomes licensable.
+        </p>
+      </div>
+      <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+        <p class="text-white/80 leading-relaxed">
+          AlphaRose is a Public Benefit Corporation. That's not a compromise. It's a competitive
+          advantage. It aligns every stakeholder — patients, investors, partners — around the same
+          outcome: treatments that work, delivered fast, at scale.
+        </p>
+      </div>
+    </div>
+    <div class="mt-16 grid gap-8 lg:grid-cols-2">
+      <img src="/images/home/imgHighAngleFemaleResearcherLaboratoryWithVaccineBottle1.jpg" alt="Lab researcher" class="rounded-[24px] w-full object-cover h-72" />
+      <img src="/images/home/imgMidAdultBusinessmanHealthcareWorkersAnalyzingDocumentsMeetingOffice1.jpg" alt="Business meeting" class="rounded-[24px] w-full object-cover h-72" />
+    </div>
+  </Section>
+
+  <!-- Team -->
+  <Section>
+    <Eyebrow>The People Behind This</Eyebrow>
+    <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-12">
+      Built by operators, not observers.
+    </h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+      {teamCards.map((card) => (
+        <div class="rounded-[16px] bg-white border border-black/6 overflow-hidden">
+          <div class="aspect-[3/4] bg-dust flex items-center justify-center">
+            <span class="text-sm text-black/30">Photo TBD</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-medium mb-1">{card.name}</h3>
+            <p class="text-sm text-coral mb-3">{card.title}</p>
+            <p class="text-sm text-black/70 leading-relaxed">{card.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Endgame -->
+  <Section bg="ink">
+    <Eyebrow>Where This Goes</Eyebrow>
+    <h2 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2] mb-8 max-w-4xl">
+      We're not building a drug company. We're building the operating system for genetic medicine.
+    </h2>
+    <p class="max-w-3xl text-white/80 leading-relaxed">
+      The endgame is a world where a child gets a genetic diagnosis and a personalized treatment in
+      the same conversation. Where genetic medicine is a procedure, not a decade-long development
+      program. Where cures are manufactured at the point of care. Every piece of this technology
+      exists today. No one has put it together. We are.
+    </p>
+  </Section>
+</Layout>

@@ -1,0 +1,43 @@
+---
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Modalities', href: '/our-model' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Blog', href: '/blog' },
+]
+---
+
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full bg-black/16 px-2 py-2 backdrop-blur-[6.4px]">
+  <a href="/" class="flex items-center gap-2 pl-3 pr-4">
+    <img src="/images/home/imgGroup1.svg" alt="" class="h-6 w-6" />
+    <span class="text-sm font-medium text-white tracking-wide">AlphaRose</span>
+  </a>
+  {links.map(link => (
+    <a
+      href={link.href}
+      class="rounded-full px-4 py-2 text-sm text-white/80 transition-colors hover:text-white hover:bg-white/10"
+    >
+      {link.label}
+    </a>
+  ))}
+  <a
+    href="mailto:contact@alpharosetherapeutics.com"
+    class="ml-1 rounded-full bg-coral px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+  >
+    Get Started
+  </a>
+</nav>
+
+<script>
+  const nav = document.querySelector('nav')!
+  const observer = new IntersectionObserver(
+    ([e]) => {
+      nav.classList.toggle('bg-ink/90', !e.isIntersecting)
+      nav.classList.toggle('bg-black/16', e.isIntersecting)
+    },
+    { threshold: 0 }
+  )
+  const sentinel = document.getElementById('nav-sentinel')
+  if (sentinel) observer.observe(sentinel)
+</script>

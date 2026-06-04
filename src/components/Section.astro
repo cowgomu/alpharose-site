@@ -1,0 +1,21 @@
+---
+interface Props {
+  bg?: 'cream' | 'ink' | 'dust' | 'coral-tint'
+  class?: string
+  id?: string
+}
+
+const { bg = 'cream', class: cls = '', id } = Astro.props
+const bgMap: Record<string, string> = {
+  cream: 'bg-cream text-ink',
+  ink: 'bg-ink text-white',
+  dust: 'bg-dust text-ink',
+  'coral-tint': 'bg-[rgba(252,102,68,0.1)] text-ink',
+}
+---
+
+<section id={id} class:list={[bgMap[bg], 'py-24 lg:py-32', cls]}>
+  <div class="mx-auto max-w-[1320px] px-6">
+    <slot />
+  </div>
+</section>

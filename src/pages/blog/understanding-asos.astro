@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Section from '../../components/Section.astro'
+
+const relatedPosts = [
+  {
+    title: 'Why Ultra-Rare Diseases Are Biotech\'s Biggest Opportunity',
+    image: '/images/blog-index/imgFrame2147241208.jpg',
+    date: 'March 8, 2026',
+    category: 'Business',
+  },
+  {
+    title: 'AI in Drug Discovery: Moving Beyond the Hype',
+    image: '/images/blog-index/imgFrame2147241209.jpg',
+    date: 'February 28, 2026',
+    category: 'Technology',
+  },
+  {
+    title: 'The Public Benefit Corporation Model in Biotech',
+    image: '/images/blog-index/imgFrame2147241210.jpg',
+    date: 'February 15, 2026',
+    category: 'Company',
+  },
+]
+---
+
+<Layout title="Understanding Antisense Oligonucleotides">
+  <div id="nav-sentinel" class="absolute top-0 h-1 w-full"></div>
+
+  <!-- Hero -->
+  <section class="bg-ink text-white pt-40 pb-16">
+    <div class="mx-auto max-w-[800px] px-6">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="text-xs font-medium text-coral uppercase tracking-wider">Science</span>
+        <span class="text-xs text-white/40">March 15, 2026</span>
+        <span class="text-xs text-white/40">· 8 min read</span>
+      </div>
+      <h1 class="text-5xl font-medium tracking-[-0.96px] leading-[1.2]">
+        Understanding Antisense Oligonucleotides: The Future of Genetic Medicine
+      </h1>
+    </div>
+  </section>
+
+  <!-- Hero image -->
+  <div class="mx-auto max-w-[1320px] px-6 -mt-0">
+    <img
+      src="/images/blog-post/imgImage.jpg"
+      alt="DNA visualization"
+      class="w-full rounded-[24px] max-h-[500px] object-cover"
+    />
+  </div>
+
+  <!-- Article -->
+  <Section>
+    <article class="mx-auto max-w-[800px] prose-custom">
+      <div class="space-y-6 text-black/70 leading-relaxed text-lg">
+        <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] text-ink !mt-0">Introduction</h2>
+        <p>
+          Antisense oligonucleotides represent one of the most promising advances in genetic medicine.
+          Unlike traditional small-molecule drugs that target proteins, ASOs work at the genetic level —
+          binding to specific RNA sequences to modulate gene expression before proteins are even made.
+        </p>
+        <p>
+          For the estimated 200 million children worldwide living with rare genetic diseases, ASOs offer
+          something that gene therapies and traditional pharmaceuticals cannot: a scalable, affordable,
+          and repeatable treatment modality. This article explores why ASOs are uniquely positioned to
+          address the rare disease crisis, and how AlphaRose Therapeutics is building a platform to
+          bring them to patients who have been waiting decades for hope.
+        </p>
+
+        <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] text-ink !mt-12">How ASOs Work</h2>
+        <p>
+          ASOs are short, synthetic strands of nucleic acids — typically 15 to 25 nucleotides long —
+          designed to bind to specific messenger RNA (mRNA) targets through Watson-Crick base pairing.
+          Once bound, they can silence gene expression (knockdown), correct splicing errors, or modulate
+          protein production.
+        </p>
+        <p>
+          The mechanism is elegant in its simplicity. Because ASOs are synthetically manufactured and
+          rationally designed, they can be tailored to virtually any genetic target with a known sequence.
+          This makes them fundamentally different from biologics or gene therapies, which require complex
+          viral vectors and bespoke manufacturing processes for each indication.
+        </p>
+
+        <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] text-ink !mt-12">The Economics of Scale</h2>
+        <p>
+          Gene therapies cost $1.5M+ per dose and often can only be administered once. ASOs, by contrast,
+          are chronically administered — generating sustainable per-patient revenue streams rather than
+          one-time payments. Manufacturing costs are a fraction of gene therapy, and the same synthesis
+          infrastructure can produce ASOs for multiple indications.
+        </p>
+        <p>
+          For ultra-rare diseases affecting 50 to 500 patients, ASOs are the only genetic modality where
+          the economics actually work. Combined with orphan drug designation (7 years of U.S. market
+          exclusivity), EU orphan protections (10 years), and the FDA's Pediatric Review Voucher (worth
+          $75–100M), the business case is compelling.
+        </p>
+
+        <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] text-ink !mt-12">Software and Tools</h2>
+        <p>
+          AlphaRose's platform integrates AI-driven target identification (Argus) with computational
+          sequence design (MetaMorph) to compress the traditional drug discovery timeline. What once
+          took years of wet-lab screening can now be accomplished in hours of computational analysis,
+          followed by targeted validation.
+        </p>
+
+        <h2 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] text-ink !mt-12">Other Resources</h2>
+        <p>
+          For more on the science behind antisense therapeutics, visit the Oligonucleotide Therapeutics
+          Society or explore published literature on FDA-approved ASO drugs including Nusinersen (Spinraza)
+          and Inotersen (Tegsedi).
+        </p>
+      </div>
+    </article>
+  </Section>
+
+  <!-- Related posts -->
+  <section class="bg-cream py-16 border-t border-black/6">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <h2 class="text-2xl font-medium mb-8">Similar posts</h2>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedPosts.map((post) => (
+          <a href="/blog/understanding-asos" class="group rounded-[16px] bg-white border border-black/6 overflow-hidden transition-shadow hover:shadow-lg">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src={post.image} alt={post.title} class="w-full h-full object-cover transition-transform group-hover:scale-105" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="text-xs font-medium text-coral uppercase tracking-wider">{post.category}</span>
+                <span class="text-xs text-black/40">{post.date}</span>
+              </div>
+              <h3 class="text-lg font-medium group-hover:text-coral transition-colors">{post.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
